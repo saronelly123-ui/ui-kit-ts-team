@@ -1,98 +1,218 @@
-# Typed UI Kit — Week 11 Workshop 2
+# UI Kit TS Team
 
-A small, reusable React component library built with **React 19**, **Vite**, **TypeScript strict mode**, **Tailwind CSS v4**, and **clsx**.
+A reusable, type-safe React component library built with **React 19, TypeScript, Vite, and Tailwind CSS v4**.
 
-## Getting started
+The project demonstrates how to build reusable UI components with strongly typed props, polymorphic components, generic components, compound components, and accessibility best practices.
+
+## Live Demo
+
+- **Live Website:** https://ui-kit-ts-team.vercel.app
+- **GitHub Repository:** https://github.com/saronelly123-ui/ui-kit-ts-team
+
+## Tech Stack
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- clsx
+- Lucide React (if used in the project)
+
+## Features
+
+### 1. Button Component
+- Multiple variants: Primary, Secondary, Outline, Ghost, and Danger.
+- Three sizes: Small, Medium, and Large.
+- Loading state.
+- Optional left icon.
+- Full-width option.
+- Supports native HTML button attributes.
+
+### 2. Alert Component
+- Supports success, info, warning, and error variants.
+- Uses a discriminated union for type-safe props.
+- Error alerts support an optional retry action.
+- Accessible status and alert roles.
+
+### 3. Input Component
+- Required accessible label.
+- Optional hint and error messages.
+- Support for visually hidden labels.
+- Uses `useId` for accessible input descriptions.
+
+### 4. Form Components
+- SelectField
+- Textarea
+- Checkbox
+- Typed form props and native HTML attributes.
+
+### 5. Polymorphic Card
+- Supports different HTML elements through the `as` prop.
+- Uses TypeScript generics to infer native element props.
+- Ensures the selected element controls which props are accepted.
+
+### 6. Compound Tabs
+- Tabs
+- TabList
+- Tab
+- TabPanel
+- Uses React Context to share typed tab state.
+- Supports accessible tab roles.
+
+### 7. Generic Components
+- Generic Select component using `<T>`.
+- Generic List component using `<T>`.
+- Type-safe options, values, labels, and keys.
+
+## Project Structure
+
+```text
+ui-kit-ts-team/
+├── src/
+│   ├── components/
+│   │   └── ui/
+│   │       ├── Alert.tsx
+│   │       ├── Button.tsx
+│   │       ├── Card.tsx
+│   │       ├── Checkbox.tsx
+│   │       ├── Input.tsx
+│   │       ├── List.tsx
+│   │       ├── Select.tsx
+│   │       ├── SelectField.tsx
+│   │       ├── Spinner.tsx
+│   │       ├── Tabs.tsx
+│   │       ├── Textarea.tsx
+│   │       └── index.ts
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── type-tests.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+└── vite.config.ts
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/saronelly123-ui/ui-kit-ts-team.git
+```
+
+Navigate into the project:
+
+```bash
+cd ui-kit-ts-team
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Verify the project:
+Open the local development URL provided by Vite.
+
+## Type Checking and Production Build
+
+Run TypeScript checks:
 
 ```bash
 npm run typecheck
+```
+
+Create a production build:
+
+```bash
 npm run build
 ```
 
-## Component catalogue
+## TypeScript Concepts Demonstrated
 
-| Component | Exported props type | Key API |
-|---|---|---|
-| `Button` | `ButtonProps` | `ButtonVariant`, `ButtonSize`, loading, icon, fullWidth |
-| `Alert` | `AlertProps` | Discriminated `type`; retry only for error |
-| `Input` | `InputProps` | Required label, hint, error, native input props |
-| `SelectField` | `SelectFieldProps` | Accessible native select wrapper |
-| `Textarea` | `TextareaProps` | Required label, hint, error, native textarea props |
-| `Checkbox` | `CheckboxProps` | Required label and native checkbox props |
-| `Card` | `CardProps<E>` | Polymorphic `as` prop and element-specific props |
-| `Tabs` | `TabsProps` | Typed compound component using context |
-| `TabList` | `TabListProps` | Accessible tab list |
-| `Tab` | `TabProps` | Selects a tab by string value |
-| `TabPanel` | `TabPanelProps` | Content panel linked to its tab |
-| `Select<T>` | `SelectProps<T>` | Generic select with inferred option and callback types |
-| `List<T>` | `ListProps<T>` | Generic typed collection renderer |
-| `Spinner` | `SpinnerProps` | Accessible loading indicator |
+### Literal Union Types
 
-## Important TypeScript patterns
+Component variants and sizes use literal unions to restrict accepted values.
 
-### Variants and exhaustive lookups
+### Exhaustive Variant Mapping
 
-`ButtonVariant` and `ButtonSize` are literal unions. The `VARIANTS` and `SIZES` objects use `satisfies Record<Union, string>`, so TypeScript reports a compile error if a required key is missing or misspelled.
+Variant styles use typed lookup objects with TypeScript's `satisfies` operator to ensure all variants are covered.
 
-### Discriminated Alert props
+### Native HTML Props
 
-`AlertProps` is a union keyed by `type`. The `onRetry` callback is only available when `type="error"`. Other alert variants reject it at compile time.
+Components extend appropriate native HTML prop types to support standard HTML attributes and event handlers.
 
-### Native props and refs
+### Polymorphic Components
 
-Native controls extend the relevant React native prop types. Button, Input, SelectField, Textarea and Checkbox use `forwardRef`; their components also preserve native attributes and event handlers. `className` is merged with the component styles and remaining native props are spread onto the element.
+The Card component uses a generic `as` prop to render different HTML elements while preserving the correct native props for each selected element.
 
-### Polymorphic Card
+### Generic Components
 
-`Card` accepts an `as` prop, defaulting to `div`. Its generic type uses `ComponentPropsWithRef<E>` so the selected element determines which native props are accepted. For example, `Card as="a"` accepts `href`, while `Card as="section"` does not. React 19 supports `ref` as a regular prop.
+Select and List use generic type parameters so they can work with different data types without losing type safety.
 
-### Compound Tabs
+### Compound Components
 
-`Tabs`, `TabList`, `Tab` and `TabPanel` share a typed context. The custom `useTabs` hook throws a clear error if a compound child is used outside its parent.
+Tabs use React Context to share state between their child components while maintaining a typed component API.
 
-### Generic Select and List
+### Type Tests
 
-`Select<T>` infers the option type from `options` and passes that exact type to `onChange`, `getLabel` and `getKey`. `List<T>` similarly infers the item type for its key and render callbacks.
+The project includes `src/type-tests.tsx` with `@ts-expect-error` checks to verify that invalid component props are rejected by TypeScript.
 
-## Type tests
+## Accessibility
 
-`src/type-tests.tsx` is included in the TypeScript project but is not rendered by the app. It contains eight compile-time checks using `@ts-expect-error`:
+Accessibility considerations include:
 
-1. Reject an unsupported Button variant.
-2. Reject an unsupported Button size.
-3. Reject `onRetry` on an informational Alert.
-4. Require an Input label.
-5. Require a Textarea label.
-6. Reject `href` on a Card rendered as a section.
-7. Enforce the generic Select callback type.
-8. Confirm invalid component APIs remain compile-time failures.
+- Associated labels for form inputs.
+- Accessible hint and error descriptions.
+- Appropriate ARIA attributes.
+- Correct tablist, tab, and tabpanel roles.
+- Alert and status roles for notifications.
+- Keyboard interaction checks.
 
-If a line marked `@ts-expect-error` stops producing an error, TypeScript reports an unused directive and the build fails.
+## Verification
 
-## Style guide
+The following commands were successfully executed:
 
-The app in `src/App.tsx` demonstrates every Button variant and size, Alert variants, form controls, polymorphic Card, generic Select and List, and compound Tabs. The sidebar links are generated from a typed `SECTIONS` array.
+| Check | Result |
+|---|---|
+| `npm install` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run build` | Passed |
+| Browser interaction checks | Passed |
 
-## Workshop checklist
+## Deployment
 
-- [x] Exported component props types
-- [x] Literal unions and exhaustive `Record` lookups
-- [x] Native props and forwarded refs on form/button controls
-- [x] Polymorphic `Card as` API
-- [x] Typed compound Tabs context
-- [x] Generic `Select<T>` and `List<T>`
-- [x] At least six `@ts-expect-error` type tests
-- [x] Strict TypeScript configuration
-- [ ] Run `npm install`, `npm run typecheck` and `npm run build` locally before submission
-- [ ] Add team member names and PR links if this is a team submission
+The project is deployed using Vercel.
 
-## Team contribution
+**Live URL:** https://ui-kit-ts-team.vercel.app
 
-Add your team members, the components each person implemented, and pull-request links here before submitting.
+## Author
+
+**Developer:** Saron Nelly
+
+**GitHub:** https://github.com/saronelly123-ui
+
+## Learning Outcomes
+
+Through this project, I practiced:
+
+- Building reusable React components with TypeScript.
+- Designing strongly typed component APIs.
+- Using generic and polymorphic component patterns.
+- Implementing compound components with React Context.
+- Writing TypeScript type tests.
+- Improving accessibility in reusable UI components.
+- Building and deploying a React application.
+
+---
+
+**Built with React, TypeScript, and Tailwind CSS.**
